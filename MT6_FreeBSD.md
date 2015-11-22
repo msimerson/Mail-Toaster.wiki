@@ -107,24 +107,24 @@ Add PF firewall rules which:
 
 ```sh
 grep -q pf_enable /etc/rc.conf || echo 'pf_enable="YES"' >> /etc/rc.conf
-export NETIF=`netstat -i | awk 'NR==2{print $1;exit}'
-export EXTIP=`ifconfig $NETIF | grep inet | grep -v fe80 | awk '{ print $2 }' | sed 'N;s/\n/ /'
+export NETIF=`netstat -i | awk 'NR==2{print $1;exit}'`
+export EXTIP=`ifconfig $NETIF | grep inet | grep -v fe80 | awk '{ print $2 }' | sed 'N;s/\n/ /'`
 grep -q bruteforce /etc/pf.conf || tee -a /etc/pf.conf <<EO_PF_RULES
 ext_if="$NETIF"
-table `<ext_ips>` { $EXTIP }
-table `<bruteforce>`  persist
+table <ext_ips> { $EXTIP }
+table <bruteforce>  persist
 
 # default route to the internet for jails on loopback IPs
 nat on \$ext_if from 127.0.0.1/8 to any -> (\$ext_if)
 
 # POP3 & IMAP traffic to vpopmail jail
-rdr proto tcp from any to `<ext_ips>` port { 110 143 993 995 } -> 127.0.0.8
+rdr proto tcp from any to <ext_ips> port { 110 143 993 995 } -> 127.0.0.8
 
 # SMTP traffic to the Haraka jail
-rdr proto tcp from any to `<ext_ips>` port { 25 465 587 } -> 127.0.0.9
+rdr proto tcp from any to <ext_ips> port { 25 465 587 } -> 127.0.0.9
 
 # HTTP traffic to HAproxy
-rdr proto tcp from any to `<ext_ips>` port { 80 443 } -> 127.0.0.12
+rdr proto tcp from any to <ext_ips> port { 80 443 } -> 127.0.0.12
 
 block in quick from <bruteforce>
 EO_PF_RULES
@@ -141,13 +141,13 @@ Install a jail.conf file with the settings needed for each jail.
 
 ```sh
 pkg install -y ca_root_nss
-fetch -o /etc/jail.conf [http://mail-toaster.org/install/mt6-jail-conf.txt](http://mail-toaster.org/install/mt6-jail-conf.txt)
+fetch -o /etc/jail.conf http://mail-toaster.org/install/mt6-jail-conf.txt
 grep -q jail_enable /etc/rc.conf || tee -a /etc/rc.conf <<EO_JAILENABLE
 jail_enable="YES"
 jail_list="dns mysql vpopmail webmail haproxy clamav avg rspamd spamassassin haraka dspam monitor"
 EO_JAILENABLE
-fetch -o /usr/local/sbin/jailmanage [http://www.tnpi.net/computing/freebsd/jail_manage.txt](http://www.tnpi.net/computing/freebsd/jail_manage.txt)\
-chmod 755 /usr/local/sbin/jailmanage`
+fetch -o /usr/local/sbin/jailmanage http://www.tnpi.net/computing/freebsd/jail_manage.txt\
+chmod 755 /usr/local/sbin/jailmanage
 ```
 
 Review the contents of /etc/jail.conf, making changes as desired or necessary.
