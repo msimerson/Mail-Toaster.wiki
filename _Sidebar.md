@@ -15,7 +15,7 @@ Install | Upgrade
 [Vpopmail](MT6_vpopmail) | [Upgrade](MT6_vpopmail_Upgrade)
 [Haraka](MT6_SMTP)     | [Upgrade](MT6_SMTP_Upgrade)
 [Haproxy](MT6_Haproxy)  | [Upgrade](MT6_Haproxy_Upgrade)
-[webmail](MT6_webmail)  | [webmail](MT6_webmail_Upgrade)
+[webmail](MT6_webmail)  | [Upgrade](MT6_webmail_Upgrade)
 [Monitor](MT6_monitoring) | [Upgrade](MT6_monitoring_Upgrade)
 
 [testing](MT6_testing)
