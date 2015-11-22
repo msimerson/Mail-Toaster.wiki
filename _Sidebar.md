@@ -3,7 +3,7 @@
 Introduction [MT6_Start](MT6_Virtual)
 
 Section | Install | Upgrade
-----------------------------
+--------|---------|-----------
 FreeBSD | [Install](MT6_FreeBSD)   | [Upgrade](MT6_FreeBSD_Upgrade)
 DNS     | [Install](MT6_DNS)       | [Upgrade](MT6_DNS_Upgrade)
 MySQL   | [Install](MT6_MySQL)     | [Upgrade](MT6_MySQL_Upgrade)
