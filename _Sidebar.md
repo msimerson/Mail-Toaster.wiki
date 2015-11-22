@@ -1,6 +1,6 @@
 ### Mail Toaster 6
 
-Introduction [MT6_Start](MT6_Virtual)
+[Introduction & Start](MT6_Virtual)
 
 Section | Install | Upgrade
 --------|---------|-----------
