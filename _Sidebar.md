@@ -1,12 +1,12 @@
 ### Mail Toaster 6
 
 - [MT6_Virtual](MT6_Start)
-- [Install](MT6_FreeBSD) | [Upgrade](MT6_FreeBSD_Upgrade)
+- FreeBSD [Install](MT6_FreeBSD) | [Upgrade](MT6_FreeBSD_Upgrade)
 - DNS [Install](MT6_DNS) || [Upgrade](MT6_DNS_Upgrade)
-- [MT6_MySQL| Install]] || [MT6_MySQL_Upgrade| Upgrade]]
-- [MT6_ClamAV| Install]] || [MT6_ClamAV_Upgrade| Upgrade]]
-- [MT6_AVG| Install]] || [MT6_AVG_Upgrade| Upgrade]]
-- SpamAssassin || [MT6_SpamAssassin| Install]] || [MT6_SpamAssassin_Upgrade| Upgrade]]
+- [Install](MT6_MySQL) || [Upgrade](MT6_MySQL_Upgrade)
+- ClamAV [Install](MT6_ClamAV) || [Upgrade](MT6_ClamAV_Upgrade)
+- AVG [Install](MT6_AVG) || [Upgrade](MT6_AVG_Upgrade)
+- SpamAssassin [Install](MT6_SpamAssassin) || [Upgrade](MT6_SpamAssassin_Upgrade)
 -Rspamd || [MT6_Rspamd| Install]] || [[MT6_Rspamd_Upgrade| Upgrade]]
 -dspam || [[MT6_dspam| Install]] || [[MT6_dspam_Upgrade| Upgrade]]
 -Vpopmail || [[MT6_vpopmail| Install]] || [[MT6_vpopmail_Upgrade| Upgrade]]
