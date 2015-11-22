@@ -3,8 +3,6 @@
 
 The principal difference between Mail::Toaster 5 and MT6 is the segregation of components into virtual machines.
 
-* Host OS
-
 IP   |  Jail
 -----|---------
 127.0.0.3 | DNS
@@ -30,21 +28,21 @@ IP   |  Jail
 * Scalability: segregation permits scaling just the components that need it.
 * Security: services are isolated into VMs and are now network services. Service isolation helps limit the ability of attackers to escalate vulnerabilities.
 
-== Why Jails? ==
+# Why Jails?
 
-This example uses FreeBSD jails because:
+I use FreeBSD jails because:
 
+* ZFS filesystems
 * jails are extremely cheap.
     * jails are far less resource intensive than a hypervisor (Xen, VMware, HyperV, Virtual Box)
     * thousands of jails can be added to a single physical machine.
     * jails are a tiny bit more expensive than dockers
 * jails are secure enough
-    * jails provide greater isolation / multi-tenancy support than docker
+    * jails provide sufficient isolation / multi-tenancy support
     * but not as much as a hypervisor
 
-Jails (and Solaris Containers) fall in between the high expense but excellent isolation of a hypervisor and the low expensive but poor isolation of a docker / linux container. These are all great tools, with each serving their niches very, very well.
+Jails (and Solaris Containers) fall in between the high expense but excellent isolation of a hypervisor and the low expensive but poor isolation of a docker / linux container. All great tools, with each serving their niches very, very well.
 
-FreeBSD 10 can run quite well as a virtual machine. Performance is poor on Xen (OSS or Citrix) but is very good on VMware.
 
 = Install Host OS =
 
