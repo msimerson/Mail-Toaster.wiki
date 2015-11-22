@@ -4,20 +4,23 @@
 The principal difference between Mail::Toaster 5 and MT6 is the segregation of components into virtual machines.
 
 * Host OS
-    * 127.0.0.3 - DNS
-    * 127.0.0.4 - MySQL (database)
-    * 127.0.0.5 - ClamAV (anti-virus)
-    * 127.0.0.6 - SpamAssassin (anti-spam)
-    * 127.0.0.7 - dspam (anti-spam)
-    * 127.0.0.8 - vpopmail (virtual domain manager, imap, pop3, web admin)
-    * 127.0.0.9 - Haraka (a high performance MTA with power filtering abilities)
-    * 127.0.0.10 - webmail
-    * 127.0.0.11 - monitor (munin for statistics & nagios for service monitoring and alerts)
-    * 127.0.0.12 - haproxy (http HA proxy)
-    * 127.0.0.13 - rspamd (anti-spam)
-    * 127.0.0.14 - AVG (anti-virus)
 
-== What's up with this segregation? ==
+IP   |  Jail
+-----|---------
+127.0.0.3 | DNS
+127.0.0.4 | MySQL (database)
+127.0.0.5 | ClamAV (anti-virus)
+127.0.0.6 | SpamAssassin (anti-spam)
+127.0.0.7 | dspam (anti-spam)
+127.0.0.8 | vpopmail (virtual domain manager, imap, pop3, web admin)
+127.0.0.9 | Haraka (a high performance MTA with power filtering abilities)
+127.0.0.10 | webmail
+127.0.0.11 | monitor (munin for statistics & nagios for service monitoring and alerts)
+127.0.0.12 | haproxy (http HA proxy)
+127.0.0.13 | rspamd (anti-spam)
+127.0.0.14 | AVG (anti-virus)
+
+# Why segregate
 
 * Each service (eg. deployment unit) is now tiny and easy to deploy.
 * With simple deployments, the need for upgrading disappears. Instead, deploy newer versions and tear down old ones.
